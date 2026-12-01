@@ -1,0 +1,1602 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>香港中學文憑試（DSE）倫理與宗教科學習平台</title>
+  <style>
+    /* =========================================================
+       1. Variables & Base Styles
+       ========================================================= */
+    :root {
+      --main: #1f4e79;
+      --main-dark: #163a5c;
+      --accent: #f2a900;
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --text: #222222;
+      --muted: #666666;
+      --border: #ccccdd;
+      --ok: #2e8b57;
+      --bad: #c0392b;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+    }
+
+    /* =========================================================
+       2. Layout: Header, Navigation, Main, Footer
+       ========================================================= */
+    header {
+      background: var(--main);
+      color: #ffffff;
+      padding: 1.25rem 1rem;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.5rem;
+    }
+
+    header .subtitle {
+      font-size: 0.9rem;
+      opacity: 0.88;
+      margin: 0.25rem 0 0;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      background: var(--main-dark);
+      position: sticky;
+      top: 0;
+      z-index: 9;
+    }
+
+    nav button {
+      background: none;
+      border: none;
+      color: #ffffff;
+      padding: 0.7rem 0.85rem;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    nav button.active,
+    nav button:hover {
+      background: var(--accent);
+      color: #000000;
+    }
+
+    main {
+      max-width: 1050px;
+      margin: 0 auto;
+      padding: 1rem;
+    }
+
+    section {
+      display: none;
+    }
+
+    section.show {
+      display: block;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      padding: 2rem 1rem;
+    }
+
+    footer a {
+      color: var(--main);
+    }
+
+    /* =========================================================
+       3. Components: Cards, Tables, Callouts, Controls
+       ========================================================= */
+    .card {
+      background: var(--card);
+      border-radius: 10px;
+      padding: 1.1rem 1.3rem;
+      margin: 1rem 0;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    .card h3 {
+      margin-top: 0;
+      color: var(--main);
+    }
+
+    .card h4 {
+      color: var(--main);
+      margin: 0.9rem 0 0.35rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.8rem;
+    }
+
+    .big {
+      font-size: 2.2rem;
+      font-weight: bold;
+      color: var(--main);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.5rem 0;
+      font-size: 0.95rem;
+    }
+
+    th,
+    td {
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.55rem;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--main);
+      color: #ffffff;
+    }
+
+    .tag {
+      display: inline-block;
+      background: var(--accent);
+      color: #000000;
+      border-radius: 4px;
+      padding: 0 0.45rem;
+      font-size: 0.8rem;
+      margin: 0 0.3rem 0.3rem 0;
+    }
+
+    details {
+      background: #eef3f9;
+      border-left: 4px solid var(--main);
+      padding: 0.5rem 1rem;
+      margin: 0.5rem 0;
+      border-radius: 6px;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .warn {
+      background: #fff4e0;
+      border-left: 4px solid var(--accent);
+      padding: 0.6rem 1rem;
+      border-radius: 6px;
+    }
+
+    .tip {
+      background: #e8f6ec;
+      border-left: 4px solid var(--ok);
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      margin: 0.4rem 0;
+    }
+
+    .err {
+      background: #fdecea;
+      border-left: 4px solid var(--bad);
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      margin: 0.4rem 0;
+    }
+
+    .verse {
+      background: #f3eefb;
+      border-left: 4px solid #6a4c93;
+      padding: 0.6rem 1rem;
+      border-radius: 6px;
+      font-style: italic;
+    }
+
+    .subnav,
+    .filter {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin: 0.5rem 0;
+    }
+
+    .subnav button,
+    .filter button {
+      border: 1px solid var(--main);
+      background: #ffffff;
+      color: var(--main);
+      border-radius: 20px;
+      padding: 0.3rem 0.8rem;
+      cursor: pointer;
+    }
+
+    .subnav button.on,
+    .filter button.on {
+      background: var(--main);
+      color: #ffffff;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #000000;
+      padding: 0.6rem 1.1rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+    }
+
+    .quiz-opt {
+      display: block;
+      margin: 0.3rem 0;
+      padding: 0.45rem 0.7rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      cursor: pointer;
+      background: #ffffff;
+    }
+
+    .quiz-opt.correct {
+      background: #c8f0d0;
+    }
+
+    .quiz-opt.wrong {
+      background: #f8c8c8;
+    }
+
+    .explain {
+      font-size: 0.9rem;
+      color: #444444;
+      display: none;
+      margin-top: 0.35rem;
+    }
+
+    input[type="search"] {
+      width: 100%;
+      padding: 0.6rem;
+      font-size: 1rem;
+      border: 1px solid #aaaabb;
+      border-radius: 6px;
+    }
+
+    input[type="checkbox"] {
+      transform: scale(1.25);
+      margin-right: 0.5rem;
+    }
+
+    .check-item {
+      display: block;
+      margin: 0.35rem 0;
+      cursor: pointer;
+    }
+
+    .progress {
+      height: 14px;
+      background: #ddddee;
+      border-radius: 7px;
+      overflow: hidden;
+    }
+
+    .progress div {
+      height: 100%;
+      background: var(--ok);
+      width: 0;
+      transition: width 0.2s ease;
+    }
+
+    /* =========================================================
+       4. Print Styles
+       ========================================================= */
+    @media print {
+      header,
+      nav,
+      footer,
+      .subnav,
+      .filter {
+        display: none;
+      }
+
+      section {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== 頁首 ===== -->
+  <header>
+    <h1 id="siteTitle"></h1>
+    <p class="subtitle" id="siteSubtitle"></p>
+  </header>
+
+  <!-- ===== 主導覽列 ===== -->
+  <nav id="nav">
+    <button data-t="home" class="active">🏠 主頁</button>
+    <button data-t="exam">📋 考試結構</button>
+    <button data-t="ethics">⚖️ 規範倫理學</button>
+    <button data-t="issues">🌍 個人及社會議題</button>
+    <button data-t="religion">✝️ 基督教模組</button>
+    <button data-t="skills">🧠 答題技巧</button>
+    <button data-t="practice">✍️ 練習題庫</button>
+    <button data-t="quiz">🎯 測驗</button>
+    <button data-t="glossary">🔤 詞彙表</button>
+    <button data-t="plan">🗓️ 衝刺溫習</button>
+  </nav>
+
+  <!-- ===== 主要內容區 ===== -->
+  <main>
+
+    <!-- 1. 主頁 -->
+    <section id="home" class="show">
+      <div class="card">
+        <h3>📖 精選金句</h3>
+        <div class="verse" id="featuredVerse"></div>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h3>⏳ 距離 DSE 倫理與宗教科</h3>
+          <div class="big" id="countdown">--</div>
+          <small id="examDateText"></small>
+        </div>
+        <div class="card">
+          <h3>✅ 我的溫習進度</h3>
+          <div class="progress"><div id="homeBar"></div></div>
+          <p id="homeProg"></p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>👋 給 DSE 考生的話</h3>
+        <p>
+          倫理科沒有唯一的「正確立場」，考評的是<strong>論證質素</strong>。
+          每次答題都做到：<strong>立場 → 理論 → 應用 → 反駁 → 回應 → 總結</strong>。
+        </p>
+        <p class="tip">
+          倫理學的精神在於理性思辨：不人云亦云，用充分理據支持立場；而卷二基督教倫理則著重理解核心教義與聖愛（Agape）精神，並能準確應用於現代處境。
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. 考試結構 -->
+    <section id="exam">
+      <div class="card">
+        <h3>公開考試結構</h3>
+        <table>
+          <tr>
+            <th>試卷</th>
+            <th>比重</th>
+            <th>時間</th>
+            <th>內容</th>
+          </tr>
+          <tr>
+            <td>卷一：倫理</td>
+            <td>50%</td>
+            <td>1 小時 45 分</td>
+            <td>
+              <strong>甲部　規範倫理學：</strong>短問題<br>
+              <strong>乙部　個人及社會議題：</strong>四題選答兩題（共 40 分）
+            </td>
+          </tr>
+          <tr>
+            <td>卷二：宗教傳統</td>
+            <td>50%</td>
+            <td>1 小時 45 分</td>
+            <td><strong>本平台涵蓋：基督教模組</strong></td>
+          </tr>
+        </table>
+        <p class="warn">
+          ⚠️ 本科<strong>不設校本評核</strong>，成績 100% 來自公開試。<br>
+          甲部題數和分數、基督教模組的考場安排（例如可否攜帶聖經），請以<strong>應考年份</strong>的大綱及考評局公布為準：
+          <a href="https://www.hkeaa.edu.hk/tc/hkdse/assessment/subject_information/category_a_subjects/ers/" target="_blank" rel="noopener noreferrer">考評局倫理與宗教科頁面</a>。
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>⏱️ 卷一時間分配（105 分鐘）</h3>
+        <table>
+          <tr>
+            <th>階段</th>
+            <th>建議時間</th>
+            <th>做甚麼</th>
+          </tr>
+          <tr>
+            <td>開考</td>
+            <td>5 分鐘</td>
+            <td>看乙部四題，揀兩題最有把握的，寫下立場及理論</td>
+          </tr>
+          <tr>
+            <td>甲部</td>
+            <td>約 30 分鐘</td>
+            <td>短答題：定義準確、應用到題目情境</td>
+          </tr>
+          <tr>
+            <td>乙部</td>
+            <td>每題約 32 分鐘</td>
+            <td>先寫 2 分鐘大綱，再寫文章</td>
+          </tr>
+          <tr>
+            <td>完場前</td>
+            <td>5 分鐘</td>
+            <td>檢查有沒有漏答分題、立場前後是否一致</td>
+          </tr>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3. 規範倫理學 -->
+    <section id="ethics">
+      <div class="card">
+        <h3>⚖️ 規範倫理學（卷一甲部）</h3>
+        <p>每個單元都有<strong>核心概念、應用、優點、批評、易錯點、考試提示</strong>。</p>
+        <div class="subnav" id="ethicsNav"></div>
+      </div>
+      <div id="ethicsBox"></div>
+    </section>
+
+    <!-- 4. 個人及社會議題 -->
+    <section id="issues">
+      <div class="card">
+        <h3>🌍 個人及社會議題（卷一乙部）</h3>
+        <p>每個議題都附<strong>三大理論 + 基督教觀點</strong>，卷一和卷二可以互相引用。</p>
+        <p class="warn">議題清單請按教育局《課程及評估指引》及個人溫習需要增刪。</p>
+        <div class="subnav" id="issueNav"></div>
+      </div>
+      <div id="issueBox"></div>
+    </section>
+
+    <!-- 5. 基督教模組 -->
+    <section id="religion">
+      <div class="card">
+        <h3>✝️ 卷二：基督教模組</h3>
+        <p class="warn">單元劃分方便溫習，請按個人溫習進度及考評局應考年份的課程範圍核對。</p>
+        <div class="subnav" id="christNav"></div>
+      </div>
+      <div id="christBox"></div>
+    </section>
+
+    <!-- 6. 答題技巧 -->
+    <section id="skills">
+      <div class="card">
+        <h3>🔑 指令字：題目要你做甚麼？</h3>
+        <table>
+          <tr>
+            <th>指令字</th>
+            <th>要求</th>
+            <th>常見失分</th>
+          </tr>
+          <tr>
+            <td>解釋</td>
+            <td>說明「是甚麼」和「為甚麼」，要有因果</td>
+            <td>只寫定義，沒有解釋原因</td>
+          </tr>
+          <tr>
+            <td>描述</td>
+            <td>準確說出特徵或內容</td>
+            <td>寫成評論，離題</td>
+          </tr>
+          <tr>
+            <td>分析</td>
+            <td>拆開成不同部分，指出它們之間的關係</td>
+            <td>逐點列出，沒有連繫</td>
+          </tr>
+          <tr>
+            <td>比較</td>
+            <td>同一準則下說出異同</td>
+            <td>兩邊分開寫，沒有對照</td>
+          </tr>
+          <tr>
+            <td>評論／評價</td>
+            <td>衡量優劣，最後作出判斷</td>
+            <td>沒有結論，或只講一面</td>
+          </tr>
+          <tr>
+            <td>討論</td>
+            <td>正反兩方都要論證，再表明立場</td>
+            <td>只講自己一方</td>
+          </tr>
+          <tr>
+            <td>你是否同意</td>
+            <td>清楚表明程度（完全、大致、部分）</td>
+            <td>立場模糊、前後矛盾</td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3>📝 甲部短答題結構</h3>
+        <ol>
+          <li><strong>定義</strong>：用一句準確說出概念</li>
+          <li><strong>解釋</strong>：為甚麼這樣主張</li>
+          <li><strong>應用</strong>：扣緊題目情境</li>
+          <li><strong>（如題目要求）評價</strong>：指出一個局限</li>
+        </ol>
+        <div class="err">❌ 常見錯誤：背了一大段理論，卻完全沒有提題目的情境。</div>
+      </div>
+
+      <div class="card">
+        <h3>📄 乙部論述題結構</h3>
+        <table>
+          <tr>
+            <th>段落</th>
+            <th>內容</th>
+          </tr>
+          <tr>
+            <td>引言</td>
+            <td>界定關鍵詞、點出道德爭議、<strong>表明立場</strong></td>
+          </tr>
+          <tr>
+            <td>論點一</td>
+            <td>理論 A：理論 → 應用 → 例子</td>
+          </tr>
+          <tr>
+            <td>論點二</td>
+            <td>理論 B，或另一角度（權利、德性、基督教倫理）</td>
+          </tr>
+          <tr>
+            <td>反方論點</td>
+            <td>公平地陳述最強的反對理由</td>
+          </tr>
+          <tr>
+            <td>回應</td>
+            <td>為何反方不足以推翻你的立場</td>
+          </tr>
+          <tr>
+            <td>結論</td>
+            <td>重申立場，可提出條件或建議</td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3>✝️ 卷二基督教題答題公式</h3>
+        <ol>
+          <li><strong>陳述</strong>：準確說出教義、經文或事件（寫明出處，例如「路加福音 10:25–37」）</li>
+          <li><strong>解釋</strong>：說明它的神學意義（這反映上帝怎樣的屬性？人應怎樣回應？）</li>
+          <li><strong>應用</strong>：連繫題目情境或現代香港社會</li>
+          <li><strong>評價</strong>：實踐上的困難，以及教會內不同的詮釋</li>
+        </ol>
+        <div class="err">
+          ❌ 只抄經文、不解釋，沒有分數。<br>
+          ❌ 寫成講道或見證，沒有分析。<br>
+          ❌ 把一個宗派的看法說成「所有基督徒都認為」。
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>🧩 句式庫</h3>
+        <div class="tip">「從行為效益主義角度，此行為會帶來……的後果，令……的快樂／痛苦增加，因此是道德上（不）正確的。」</div>
+        <div class="tip">「若把格律『……』普遍化，便會出現……的矛盾，因此違反定言令式。」</div>
+        <div class="tip">「此做法只把……當作手段，沒有尊重其作為理性存在者的尊嚴。」</div>
+        <div class="tip">「有德性的人會……，因為這是介乎……（不足）與……（過度）之間的中庸。」</div>
+        <div class="tip">「根據創世記 1:27，人按上帝的形像被造，因此……的生命具有不可剝奪的尊嚴。」</div>
+        <div class="tip">「耶穌在……中教導……，表明基督徒的愛（agape）不以對方的身份或回報為條件。」</div>
+        <div class="tip">「誠然，反對者會指出……；然而，本人認為……，因為……。」</div>
+      </div>
+
+      <div class="card">
+        <h3>📊 自評表（僅供溫習參考，非考評局評分準則）</h3>
+        <table>
+          <tr>
+            <th>項目</th>
+            <th>做到了嗎？</th>
+          </tr>
+          <tr><td>開首清楚表明立場</td><td>□</td></tr>
+          <tr><td>最少運用兩個理論或原則，而且定義準確</td><td>□</td></tr>
+          <tr><td>每個論點都應用到題目情境</td><td>□</td></tr>
+          <tr><td>有具體例子（香港或時事）</td><td>□</td></tr>
+          <tr><td>經文有出處，而且有解釋（卷二）</td><td>□</td></tr>
+          <tr><td>有反方論點，而且有回應</td><td>□</td></tr>
+          <tr><td>立場前後一致，有結論</td><td>□</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <!-- 7. 練習題庫 -->
+    <section id="practice">
+      <div class="card">
+        <h3>✍️ 練習題庫（原創練習題，非考評局試題）</h3>
+        <p>先限時作答，再打開「答題框架」對照。框架只列出得分方向，<strong>並非唯一答案</strong>。</p>
+        <div class="filter" id="pFilter"></div>
+      </div>
+      <div id="pBox"></div>
+    </section>
+
+    <!-- 8. 測驗 -->
+    <section id="quiz">
+      <div class="card">
+        <h3>🎯 概念測驗</h3>
+        <p id="score">得分：0 / 0</p>
+        <button class="btn" id="resetQuizBtn">🔄 重新開始</button>
+      </div>
+      <div id="quizBox"></div>
+    </section>
+
+    <!-- 9. 詞彙表 -->
+    <section id="glossary">
+      <div class="card">
+        <h3>🔤 中英詞彙表</h3>
+        <input type="search" id="gSearch" placeholder="輸入中文或英文搜尋，例如：效益、Kant、恩典、agape">
+        <table id="gTable"></table>
+      </div>
+    </section>
+
+    <!-- 10. 衝刺溫習 -->
+    <section id="plan">
+      <div class="card">
+        <h3>🗓️ 中六衝刺時間表（可按個人進度調整）</h3>
+        <table>
+          <tr>
+            <th>時期</th>
+            <th>重點</th>
+          </tr>
+          <tr>
+            <td>9 月至 10 月</td>
+            <td>規範倫理學總溫習；每個理論寫一頁「概念 + 批評」筆記</td>
+          </tr>
+          <tr>
+            <td>11 月至 12 月</td>
+            <td>乙部議題：整理「理論 + 基督教觀點 × 議題」矩陣表；每兩週一篇限時論述</td>
+          </tr>
+          <tr>
+            <td>1 月</td>
+            <td>基督教模組總溫習：經文庫背誦及解釋；完成模擬試練習</td>
+          </tr>
+          <tr>
+            <td>2 月至 3 月</td>
+            <td>整份試卷限時練習；按批改回饋改善弱項</td>
+          </tr>
+          <tr>
+            <td>考試前兩週</td>
+            <td>不再學新內容；溫詞彙表、句式庫、易錯點、經文庫</td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3>✅ 我的自評清單（進度只儲存在你的瀏覽器）</h3>
+        <div class="progress"><div id="planBar"></div></div>
+        <p id="planProg"></p>
+        <div id="checklist"></div>
+      </div>
+
+      <div class="card">
+        <h3>📚 歷屆試題完成紀錄</h3>
+        <p class="warn">
+          歷屆試題及評卷參考屬<strong>考評局版權</strong>，請透過考評局官方途徑購買或參考合法授權資源。
+        </p>
+        <table id="paperTable">
+          <tr>
+            <th>年份</th>
+            <th>卷一</th>
+            <th>卷二（基督教）</th>
+          </tr>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== 頁尾 ===== -->
+  <footer>
+    <span id="footTitle"></span> · 原創溫習教材<br>
+    考試資料以香港考試及評核局最新公布為準
+  </footer>
+
+  <!-- =========================================================
+       JavaScript
+       ========================================================= -->
+  <script>
+    /* =========================================================
+       1. 平台基本設定（可按需要修改）
+       ========================================================= */
+    const SITE_CONFIG = {
+      title: "DSE 倫理與宗教科學習平台",
+      subtitle: "HKDSE Ethics and Religious Studies Learning Platform",
+      verse: "行公義，好憐憫，存謙卑的心，與你的神同行。——彌迦書 6:8",
+      examDate: "2027-04-20" // 請按考評局公布的考試時間表修改
+    };
+
+    /* =========================================================
+       2. 課程資料
+       ========================================================= */
+    const ETHICS_UNITS = [
+      {
+        id: "nature",
+        title: "1. 道德的本質",
+        core: "道德關乎行為的對錯與品格的好壞，並以理由而非個人喜好作判斷。",
+        concepts: [
+          ["道德 vs 非道德規範", "Moral vs non-moral norms", "禮儀、法律、習俗不一定等於道德；合法未必合乎道德"],
+          ["道德原則", "Moral principles", "普遍適用的基本準則，例如仁慈、避免傷害、尊重自主、忠誠"],
+          ["道德規則", "Moral rules", "具體的行為約束（例如「不可抄功課」），由原則引申出來"],
+          ["道德判斷", "Moral judgement", "對行為或品格作出評價，須有理由支持"],
+          ["善 vs 對", "The good vs the right", "「善」指值得追求的價值或結果；「對」指應該做的行為"]
+        ],
+        apply: "「不可說謊」是道德規則，背後的原則是尊重他人和避免傷害。若說真話會造成嚴重傷害，原則之間便可能衝突。",
+        pros: ["分清道德與法律、禮儀，答題時概念更清晰"],
+        cons: ["原則之間可能衝突，需要理論協助取捨"],
+        mistakes: [
+          "把「違法」等同「不道德」",
+          "把原則與規則混為一談"
+        ],
+        tip: "短答題常考「道德原則與道德規則的分別」，要附例子。十誡中的「不可偷盜」可作規則的例子，背後的原則是尊重他人。"
+      },
+      {
+        id: "util",
+        title: "2. 效益主義",
+        core: "「善先於對」：行為的對錯取決於後果，能帶來最大多數人最大幸福的行為就是對的。",
+        concepts: [
+          ["最大幸福原則", "Greatest Happiness Principle", "對的行為能為最多人帶來最大快樂"],
+          ["邊沁：快樂計算", "Bentham: Hedonic Calculus", "強度、持久性、確定性、遠近性、繁殖性、純粹性、範圍"],
+          ["彌爾：快樂有高下", "Mill: Higher / Lower Pleasures", "「做不滿足的蘇格拉底，好過做滿足的傻子」"],
+          ["行為效益主義", "Act Utilitarianism", "逐次計算每一個行為的後果"],
+          ["規則效益主義", "Rule Utilitarianism", "遵守「普遍遵守時效益最大」的規則"],
+          ["不偏私", "Impartiality", "每個人的快樂同等重要"]
+        ],
+        apply: "政府把資源投放在預防疫苗而非昂貴的罕見病藥物：行為效益主義會支持，因為受惠人數多；但必須考慮罕見病病人的權利。",
+        pros: [
+          "重視實際後果，切合公共政策討論",
+          "不偏私",
+          "提供可操作的決策方法"
+        ],
+        cons: [
+          "可能犧牲少數人的權利（例如「殺一救五」）",
+          "後果難以準確預計",
+          "快樂難以量化",
+          "忽略動機和承諾"
+        ],
+        mistakes: [
+          "寫成「多數人話事」，忽略「快樂總量」",
+          "沒有區分行為效益主義和規則效益主義",
+          "以為只計自己的快樂（那是倫理利己主義）"
+        ],
+        tip: "基督教的批評角度：人按上帝形像被造，生命價值不能用快樂總量計算，所以不能為了多數人而犧牲無辜者。"
+      },
+      {
+        id: "kant",
+        title: "3. 義務論（康德）",
+        core: "「對先於善」：行為的對錯在於行為本身是否合乎道德法則，不在於後果。",
+        concepts: [
+          ["善意志", "Good Will", "唯一無條件的善：出於義務而行的意志"],
+          ["出於義務 vs 合乎義務", "From duty vs In accordance with duty", "商人誠實只為生意好，屬「合乎義務」，沒有道德價值"],
+          ["格律", "Maxim", "行為背後的個人行動原則"],
+          ["假言令式", "Hypothetical Imperative", "「若想要 X，就應做 Y」，有條件"],
+          ["定言令式（普遍法則）", "Universal Law", "只按你同時願意它成為普遍法則的格律而行"],
+          ["定言令式（人是目的）", "Formula of Humanity", "永遠把人當作目的，不可只當作手段"],
+          ["完全／不完全義務", "Perfect / Imperfect Duties", "完全：不可作假承諾；不完全：發展才能、幫助他人"],
+          ["自律", "Autonomy", "道德法則由理性自己訂立"]
+        ],
+        apply: "為了取得面試機會而虛報成績：格律「為利益可以說謊」若普遍化，「誠信」便失去意義，出現矛盾；也把面試官只當作手段。",
+        pros: [
+          "保障人的尊嚴和權利",
+          "重視動機",
+          "原則清晰、一致"
+        ],
+        cons: [
+          "義務衝突時難以取捨（例如向殺手說謊救朋友）",
+          "忽略後果，可能過於僵化",
+          "忽視情感的道德角色"
+        ],
+        mistakes: [
+          "把「不可只當作手段」寫成「不可當作手段」，漏了「只」字",
+          "把假言令式當作道德命令",
+          "只寫「不能普遍化」，沒有說明矛盾在哪裏"
+        ],
+        tip: "經文「聽命勝於獻祭」（撒母耳記上 15:22）可以用來對照「出於義務」和「合乎義務」：兩者都重視內在動機，不只看外在行為。但要指出分別：康德的依據是理性自律，聖經的依據是順服上帝（他律）。"
+      },
+      {
+        id: "virtue",
+        title: "4. 德性倫理學（亞里士多德）",
+        core: "重點不是「我應做甚麼」，而是「我應成為怎樣的人」。",
+        concepts: [
+          ["幸福（美好人生）", "Eudaimonia", "人生的最終目的：活得好、實現人的潛能"],
+          ["德性", "Virtue (Arete)", "穩定的良好品格特質"],
+          ["中庸之道", "Golden Mean", "例如勇敢介乎懦弱與魯莽之間"],
+          ["實踐智慧", "Practical Wisdom (Phronesis)", "在具體情境中判斷何為恰當的能力"],
+          ["習慣培養", "Habituation", "「行勇敢的事而成為勇敢的人」"],
+          ["道德典範", "Moral Exemplar", "學習有德者的行為"]
+        ],
+        apply: "朋友問你他的作品好不好：有德性的人既不殘忍直說，也不一味奉承，而是誠懇、體貼地給意見。",
+        pros: [
+          "重視整全人格和道德成長",
+          "切合教育及日常生活",
+          "承認情感和情境"
+        ],
+        cons: [
+          "難以給出具體行動指引",
+          "不同文化對德性定義不同",
+          "德性之間可能衝突"
+        ],
+        mistakes: [
+          "把「中庸」理解為數學上的一半或「和稀泥」",
+          "只列德性名稱，沒有說明在情境中如何表現"
+        ],
+        tip: "德性倫理學強調「習慣培養」：德性須經過反覆實踐與鍛鍊才能形成。基督教的「效法基督」也可以看成以耶穌為道德典範；加拉太書 5:22–23 的「聖靈的果子」則可以和德性清單對照。"
+      },
+      {
+        id: "dct",
+        title: "5. 神命論",
+        core: "一個行為之所以是對的，因為它是上帝所命令的。這是基督教倫理的一種理論進路。",
+        concepts: [
+          ["神命論", "Divine Command Theory", "道德的對錯以上帝的命令為根據"],
+          ["他律", "Heteronomy", "道德法則來自自身以外（與康德的自律相對）"],
+          ["游敘弗倫困境", "Euthyphro Dilemma", "某行為是對的，是因為上帝命令它；還是因為它本身是對的，所以上帝命令它？"],
+          ["回應：上帝的本性", "Appeal to God's nature", "上帝的命令出於祂良善的本性，既非任意，也不在上帝之外另有標準"],
+          ["自然律", "Natural Law (Aquinas)", "阿奎那：上帝把道德律刻在人的理性和本性中"]
+        ],
+        apply: "「不可殺人」（出埃及記 20:13）：神命論認為殺人錯，因為上帝禁止；自然律論者會補充說，保存生命本身合乎人性的善。",
+        pros: [
+          "為道德提供客觀而穩定的基礎",
+          "解釋道德的約束力從何而來",
+          "切合信徒的道德生活"
+        ],
+        cons: [
+          "游敘弗倫困境：道德會否變得任意？",
+          "不同宗教對上帝的命令理解不同",
+          "不能說服沒有信仰的人",
+          "經文詮釋有爭議"
+        ],
+        mistakes: [
+          "以為所有基督徒倫理學家都只採用神命論（其實也有自然律、德性等進路）",
+          "把游敘弗倫困境寫成只是「反對宗教」，沒有寫出兩個選項各自的問題"
+        ],
+        tip: "卷一比較理論時，可以把神命論和康德的自律對照，展示更高層次的分析。"
+      },
+      {
+        id: "conflict",
+        title: "6. 價值衝突與權利",
+        core: "不同的德性、價值和權利可能互相衝突，需要理性地權衡。",
+        concepts: [
+          ["價值衝突", "Conflict of values", "例如誠實與同情：是否向末期病人說出真相"],
+          ["道德兩難", "Moral dilemma", "任何選擇都會違反某些道德要求"],
+          ["人權", "Human rights", "每個人因為是人而享有的權利"],
+          ["消極／積極權利", "Negative / Positive rights", "不受干預（言論自由）／獲得提供（教育、醫療）"],
+          ["權利與義務", "Rights & duties", "某人有權利，代表他人有相應的義務"]
+        ],
+        apply: "醫生面對末期病人：誠實與同情衝突。可以用尊重自主（病人有權知情）配合德性（以關懷的方式說出真相）來調和。以弗所書 4:15「用愛心說誠實話」正好表達這種調和。",
+        pros: [
+          "連繫現實社會議題",
+          "以權利回應效益主義「犧牲少數」的問題"
+        ],
+        cons: [
+          "權利之間亦會衝突",
+          "權利的來源和範圍有爭議"
+        ],
+        mistakes: [
+          "只說「有權利」，沒有說明是誰的權利、誰有相應義務"
+        ],
+        tip: "處理兩難題時，先指出衝突的是哪兩項價值，再說明你如何排序及理由。"
+      },
+      {
+        id: "compare",
+        title: "7. 理論比較",
+        core: "同一議題用不同理論分析，可能得出不同結論。這正是論述題的得分位。",
+        concepts: [
+          ["焦點", "Focus", "效益：後果／康德：行為及動機／德性：品格／神命論：上帝的命令"],
+          ["核心問題", "Key question", "效益：最大幸福？／康德：能否普遍化、有沒有尊重人？／德性：有德者會怎樣做？／神命論：上帝怎樣吩咐？"],
+          ["對少數人", "Minorities", "效益：可能被犧牲／康德：尊嚴不可侵犯／德性：視乎公正、仁愛／基督教：人有上帝的形像"],
+          ["批評關鍵詞", "Criticisms", "效益：犧牲少數／康德：僵化／德性：缺乏指引／神命論：游敘弗倫困境"]
+        ],
+        apply: "「殺一救五」：效益主義傾向殺一救五；康德反對把一人只當作手段；德性倫理學會問公正、仁慈的人會怎樣做；基督教則重視無辜生命的神聖性。",
+        pros: ["整合多個理論，展示批判思考"],
+        cons: ["要避免寫成幾段平行的背誦"],
+        mistakes: ["每個理論各寫一段，最後沒有比較和判斷"],
+        tip: "高分答案會說明「為何某理論在此議題上較具說服力」。"
+      }
+    ];
+
+    const ISSUES = [
+      {
+        t: "安樂死",
+        q: [
+          "病人有沒有「死亡的權利」？",
+          "主動與被動安樂死在道德上有分別嗎？",
+          "會否形成「滑坡效應」？"
+        ],
+        u: "減輕病人痛苦、減少家人負擔；但也要計算被濫用、削弱醫患信任的長遠後果。",
+        k: "為逃避痛苦而結束生命，是把自己只當作手段，違反完全義務；但亦有論者以「自主」支持。",
+        v: "醫護人員的仁慈與誠實；家人的關愛。紓緩治療是否更能體現德性？",
+        c: "生命神聖：生命屬上帝（創世記 1:27；出埃及記 20:13）。主流教會反對主動安樂死，但不要求以一切手段延長生命，並支持紓緩治療。雙重效果原則：為止痛而用藥，即使可能縮短生命，亦可接受。",
+        hk: "香港不容許主動安樂死。2024 年立法規管維持生命治療的預作決定（預設醫療指示）。"
+      },
+      {
+        t: "墮胎及生殖科技",
+        q: [
+          "胎兒何時具有道德地位？",
+          "婦女自主權與胎兒生命權如何取捨？",
+          "揀選胚胎特徵是否可以接受？"
+        ],
+        u: "比較母親、家庭、胎兒及社會各方的後果。",
+        k: "若胎兒被視為人，墮胎就是把胎兒只當作手段；但也要尊重婦女的自主。",
+        v: "責任感、對生命的尊重、同情處於困境的婦女。",
+        c: "詩篇 139:13–16 被引用來說明生命從母腹開始已被上帝看顧。教會普遍重視胎兒生命，但對危及母親生命等特殊情況，看法不完全一致。教會亦強調要以愛心支援懷孕婦女，不只是作道德判斷。",
+        hk: "請參考香港現行有關終止妊娠的法例及醫療指引。"
+      },
+      {
+        t: "人工智能與科技倫理",
+        q: [
+          "人工智能出錯，誰應負責？",
+          "以人工智能監控是否侵犯私隱？",
+          "用人工智能寫功課，算不算不誠實？"
+        ],
+        u: "效率和便利，與失業、偏見、私隱風險的權衡。",
+        k: "把用戶數據當作牟利工具，是把人只當作手段；不經同意收集數據，違反自主。",
+        v: "學習上的誠實和勤奮：依賴人工智能會否令人失去培養德性的機會？",
+        c: "只有人有上帝的形像，科技應服務人，而不是取代人或貶低人的尊嚴。誠實（箴言 12:22）；管家職分：恩賜和工具都要負責任地使用。",
+        hk: "結合學習與社會情境：學術誠信、人工智能使用守則，以及個人私隱保障。"
+      },
+      {
+        t: "環境倫理與動物",
+        q: [
+          "只有人類才有道德地位嗎？",
+          "這一代對下一代有沒有環境責任？",
+          "動物實驗是否可以接受？"
+        ],
+        u: "辛格把能否感受痛苦作為考慮標準，動物的痛苦也要計算在內。",
+        k: "對動物沒有直接義務，但殘忍對待動物會損害人的品格（間接義務）。",
+        v: "節制、對自然的敬畏、對後代的責任感。",
+        c: "管家職分：上帝把人放在伊甸園「修理看守」（創世記 2:15）。「管理」（創世記 1:28）不等於任意剝削；「地和其中所充滿的都屬耶和華」（詩篇 24:1）。",
+        hk: "垃圾徵費爭議、郊野公園保育、流浪動物政策。"
+      },
+      {
+        t: "性、婚姻與家庭",
+        q: [
+          "婚前性行為、同居是否合乎道德？",
+          "婚姻的意義是甚麼？",
+          "子女對父母有甚麼義務？"
+        ],
+        u: "對雙方、家庭及社會的幸福和傷害。",
+        k: "性關係中是否尊重對方為目的，是否得到真正同意？",
+        v: "忠誠、節制、責任感。",
+        c: "婚姻是上帝設立的盟約：「二人成為一體」（創世記 2:24；馬太福音 19:4–6）；「當孝敬父母」（出埃及記 20:12）；「父母不要惹兒女的氣」（以弗所書 6:4）。家庭關係要互相盡責。",
+        hk: "香港離婚率、家庭照顧者壓力、跨代貧窮。"
+      },
+      {
+        t: "社會公義與貧富",
+        q: [
+          "社會應否幫助貧窮人？幫到甚麼程度？",
+          "富人有沒有捐助的道德義務？",
+          "最低工資是否公義？"
+        ],
+        u: "財富的邊際效益遞減：把資源轉移給窮人，可提升總體幸福。",
+        k: "幫助他人是不完全義務；尊重每個人的尊嚴，包括基本生活所需。",
+        v: "慷慨、公正、同情。",
+        c: "「行公義，好憐憫，存謙卑的心，與你的神同行」（彌迦書 6:8）；「這些弟兄中一個最小的」（馬太福音 25:31–46）；「信心沒有行為是死的」（雅各書 2:17）。",
+        hk: "劏房問題、長者貧窮、最低工資檢討；非政府組織及宗教團體的社會服務。"
+      }
+    ];
+
+    const CHRISTIANITY_UNITS = [
+      {
+        id: "belief",
+        title: "1. 核心信仰",
+        rows: [
+          ["上帝", "God", "創造主、全能、全知、聖潔、慈愛"],
+          ["三位一體", "Trinity", "一位上帝，三個位格：聖父、聖子、聖靈"],
+          ["創造", "Creation", "上帝從無中創造萬有，並稱為「甚好」（創世記 1）"],
+          ["上帝的形像", "Imago Dei", "人按上帝形像被造（創世記 1:27），因此人人有尊嚴"],
+          ["罪", "Sin", "人背離上帝，關係破裂（創世記 3；羅馬書 3:23）"],
+          ["道成肉身", "Incarnation", "上帝藉耶穌成為人（約翰福音 1:14）"],
+          ["恩典", "Grace", "上帝白白賜予的愛，不是靠人的努力賺取（以弗所書 2:8–9）"],
+          ["救贖", "Redemption", "藉耶穌的死與復活，人與上帝和好"],
+          ["立約", "Covenant", "上帝與人建立的關係承諾：挪亞、亞伯拉罕、摩西、新約"],
+          ["聖靈", "Holy Spirit", "上帝的同在，更新信徒生命（加拉太書 5:22–23）"],
+          ["教會", "Church", "信徒的群體，藉崇拜、團契與服務實踐信仰"]
+        ],
+        tip: "答「恩典」題時，要指出恩典和道德行為的關係：基督徒行善是對恩典的回應，不是賺取救恩的手段（以弗所書 2:10）。"
+      },
+      {
+        id: "jesus",
+        title: "2. 耶穌生平與教導",
+        rows: [
+          ["天國", "Kingdom of God", "耶穌教導的核心：上帝的統治臨在（馬可福音 1:15）"],
+          ["登山寶訓", "Sermon on the Mount", "馬太福音 5–7：八福、愛仇敵、主禱文、金律"],
+          ["八福", "Beatitudes", "「虛心的人有福了……」（馬太福音 5:3–12）；顛覆世俗價值"],
+          ["金律", "Golden Rule", "「你們願意人怎樣待你們，你們也要怎樣待人」（馬太福音 7:12）"],
+          ["大誡命", "Great Commandment", "愛上帝、愛人如己（馬太福音 22:37–39）"],
+          ["比喻", "Parables", "好撒瑪利亞人、浪子、迷羊等，揭示上帝國的價值"],
+          ["神蹟", "Miracles", "醫病、趕鬼，顯明天國臨在及對邊緣人的關懷"],
+          ["接納邊緣人", "Table fellowship", "與稅吏、罪人同席（路加福音 15:1–2；19:1–10 撒該）"],
+          ["十字架", "Crucifixion", "捨己的愛的最高表現"],
+          ["復活", "Resurrection", "戰勝死亡，是基督教盼望的根據（哥林多前書 15）"]
+        ],
+        tip: "比喻題的步驟：先說內容，再說聽眾背景（例如撒瑪利亞人與猶太人的敵對），然後說明信息，最後應用到現代。"
+      },
+      {
+        id: "cethics",
+        title: "3. 基督教倫理",
+        rows: [
+          ["十誡", "Ten Commandments", "出埃及記 20：前四條關乎人與上帝，後六條關乎人與人"],
+          ["聖愛", "Agape", "無條件、捨己的愛（哥林多前書 13；約翰福音 15:13）"],
+          ["生命神聖", "Sanctity of Life", "生命屬上帝，人不可任意奪取"],
+          ["管家職分", "Stewardship", "人受託管理上帝的創造（創世記 2:15）"],
+          ["公義與憐憫", "Justice & Mercy", "彌迦書 6:8；關顧孤兒寡婦、寄居者"],
+          ["處境倫理", "Situation Ethics (Fletcher)", "弗萊徹：在具體處境中，以「愛」為唯一絕對原則"],
+          ["自然律", "Natural Law (Aquinas)", "阿奎那：道德律可以藉理性從人性中認識"],
+          ["雙重效果原則", "Doctrine of Double Effect", "行為本身是好的，並且只意圖好的效果，壞的效果只是被預見，才可接受"],
+          ["良心", "Conscience", "上帝賦予的道德意識（羅馬書 2:15）"],
+          ["信與行", "Faith & Works", "「信心沒有行為是死的」（雅各書 2:17）"]
+        ],
+        tip: "處境倫理是寫卷一和卷二都可以用的好材料：它介乎律法主義和放任主義之間，但要指出批評，例如「愛」的標準過於主觀。"
+      },
+      {
+        id: "cross",
+        title: "4. 基督教倫理與哲學理論對照",
+        rows: [
+          ["效益主義", "Utilitarianism", "相似：關心他人的福祉。分別：基督教不容許為多數人而犧牲無辜者"],
+          ["康德", "Kant", "相似：重視動機和人的尊嚴（上帝的形像 vs 理性存在者）。分別：他律（上帝）vs 自律（理性）"],
+          ["德性倫理學", "Virtue Ethics", "相似：重視品格；效法基督近似學習道德典範。聖靈的果子可作德性清單"],
+          ["神命論", "Divine Command Theory", "基督教倫理的進路之一，須回應游敘弗倫困境"],
+          ["處境倫理", "Situation Ethics", "以 agape 作後果判斷的標準，帶有後果主義色彩"]
+        ],
+        tip: "卷一乙部若加入一段基督教觀點，再和世俗理論比較，可以顯示多角度思考。但卷一考的是倫理分析，不要寫成傳福音。"
+      },
+      {
+        id: "verses",
+        title: "5. 經文庫（必背）",
+        rows: [
+          ["創世記 1:27", "人的尊嚴", "神照著自己的形像造人"],
+          ["創世記 2:15", "管家職分", "使他修理看守"],
+          ["出埃及記 20:1–17", "十誡", "道德規則的經典例子"],
+          ["撒母耳記上 15:22", "順服與動機", "聽命勝於獻祭"],
+          ["彌迦書 6:8", "公義與憐憫", "行公義，好憐憫，存謙卑的心"],
+          ["馬太福音 5:43–44", "愛仇敵", "要愛你們的仇敵"],
+          ["馬太福音 7:12", "金律", "你們願意人怎樣待你們，你們也要怎樣待人"],
+          ["馬太福音 22:37–39", "大誡命", "愛主你的神……愛人如己"],
+          ["馬太福音 25:31–46", "關顧弱勢", "作在我這弟兄中一個最小的身上，就是作在我身上了"],
+          ["路加福音 10:25–37", "好撒瑪利亞人", "誰是我的鄰舍？"],
+          ["約翰福音 8:32", "真理", "你們必曉得真理，真理必叫你們得以自由"],
+          ["約翰福音 15:13", "捨己", "人為朋友捨命，人的愛心沒有比這個大的"],
+          ["哥林多前書 10:31", "榮耀上帝", "無論做甚麼，都要為榮耀神而行"],
+          ["哥林多前書 13:4–7", "聖愛", "愛是恆久忍耐，又有恩慈"],
+          ["加拉太書 5:22–23", "聖靈的果子", "仁愛、喜樂、和平、忍耐、恩慈、良善、信實、溫柔、節制"],
+          ["以弗所書 4:15", "說真話", "用愛心說誠實話"],
+          ["腓立比書 2:5–8", "虛己", "基督虛己，存心順服以至於死"],
+          ["雅各書 2:17", "信與行", "信心若沒有行為就是死的"]
+        ],
+        tip: "引用經文時記得寫出處，並用一句話解釋它和題目的關係。請按考評局當年的規定，確認經文須背誦到甚麼程度。"
+      }
+    ];
+
+    const PRACTICE_QUESTIONS = [
+      {
+        p: "卷一",
+        type: "短答",
+        q: "試以一個例子，說明道德原則與道德規則的分別。",
+        f: [
+          "定義：原則普遍適用；規則是具體的行為約束",
+          "例子：原則「避免傷害」引申出規則「不可欺凌他人」",
+          "說明兩者的關係：規則由原則引申"
+        ]
+      },
+      {
+        p: "卷一",
+        type: "短答",
+        q: "試解釋行為效益主義與規則效益主義的分別，並以「交通燈」為例說明。",
+        f: [
+          "行為：深夜無車，衝紅燈效益可能更大",
+          "規則：普遍遵守交通燈的效益最大",
+          "規則效益主義較能保持秩序和信任"
+        ]
+      },
+      {
+        p: "卷一",
+        type: "短答",
+        q: "試以康德的定言令式，評論「為了令朋友開心而說謊」。",
+        f: [
+          "格律：為令人開心可以說謊",
+          "普遍化：無人再相信讚美，出現矛盾",
+          "人是目的：操控朋友的認知",
+          "批評：過於僵化"
+        ]
+      },
+      {
+        p: "卷一",
+        type: "短答",
+        q: "試以亞里士多德的中庸之道，說明「勇敢」這種德性。",
+        f: [
+          "中庸：介乎不足與過度之間",
+          "勇敢介乎懦弱與魯莽之間",
+          "應用：面對欺凌時適當介入或求助",
+          "要靠實踐智慧和習慣培養"
+        ]
+      },
+      {
+        p: "卷一",
+        type: "短答",
+        q: "試解釋游敘弗倫困境，並指出它對神命論構成甚麼挑戰。",
+        f: [
+          "兩個選項：因上帝命令而對 vs 因它本身對，所以上帝命令",
+          "第一個選項：道德變得任意",
+          "第二個選項：道德標準獨立於上帝",
+          "回應：善出於上帝的本性"
+        ]
+      },
+      {
+        p: "卷一",
+        type: "短答",
+        q: "醫生應否向末期病人說出真相？試指出當中涉及的價值衝突。",
+        f: [
+          "誠實或尊重自主 vs 同情或避免傷害",
+          "兩者為何不能同時完全滿足",
+          "調和：以關懷的方式、按病人意願逐步說明（以弗所書 4:15）"
+        ]
+      },
+      {
+        p: "卷一",
+        type: "論述",
+        q: "「人工智能能夠幫助學生學習，因此應容許學生用人工智能完成功課。」你是否同意？試以最少兩種倫理理論討論。",
+        f: [
+          "立場：例如部分同意，須設界限",
+          "效益主義：效率 vs 長遠削弱學習",
+          "康德：冒認作品屬欺騙",
+          "德性倫理學：勤奮、誠實的培養",
+          "反方回應，以及結論（例如透明申報使用情況）"
+        ]
+      },
+      {
+        p: "卷一",
+        type: "論述",
+        q: "「為了減少堆填區負擔，政府應強制市民垃圾分類及徵費。」試從倫理角度討論。",
+        f: [
+          "效益主義：環境效益 vs 基層負擔",
+          "權利：自主 vs 下一代的環境權",
+          "德性：節制、公民責任",
+          "公義：配套措施",
+          "結論"
+        ]
+      },
+      {
+        p: "卷一",
+        type: "論述",
+        q: "「安樂死尊重病人自主，社會應予以合法化。」你是否同意？",
+        f: [
+          "界定主動與被動安樂死",
+          "效益主義：減輕痛苦 vs 滑坡效應",
+          "康德：自主 vs 不可毀滅自己的義務",
+          "德性與基督教觀點：生命神聖、紓緩治療",
+          "香港背景：預設醫療指示",
+          "結論"
+        ]
+      },
+      {
+        p: "卷二",
+        type: "基督教",
+        q: "試以「好撒瑪利亞人」的比喻（路加福音 10:25–37），討論基督徒應如何對待社會上被排斥的群體。",
+        f: [
+          "背景：撒瑪利亞人與猶太人的敵對；律法師問「誰是我的鄰舍」",
+          "耶穌把問題轉為「誰作了鄰舍」",
+          "愛人如己、恩典沒有界限",
+          "香港應用：少數族裔、劏房戶、露宿者",
+          "評價：實踐上的困難"
+        ]
+      },
+      {
+        p: "卷二",
+        type: "基督教",
+        q: "試解釋「人按上帝的形像被造」（創世記 1:27），並說明這教義對人權觀念的影響。",
+        f: [
+          "解釋：人有理性、道德、與上帝建立關係的能力",
+          "推論：人人平等、有尊嚴",
+          "應用：反對歧視、保障弱勢者",
+          "評價：詮釋上的分歧，以及與世俗人權論的異同"
+        ]
+      },
+      {
+        p: "卷二",
+        type: "基督教",
+        q: "試以登山寶訓中「愛仇敵」的教導（馬太福音 5:43–48），評論它在現代社會是否可行。",
+        f: [
+          "內容：舊約背景、耶穌的新詮釋",
+          "意義：agape 不以回報為條件；效法天父",
+          "可行性：寬恕與和解的例子",
+          "困難：與社會公義、懲罰制度的張力",
+          "結論：愛仇敵不等於縱容不義"
+        ]
+      },
+      {
+        p: "卷二",
+        type: "基督教",
+        q: "試以耶穌的生平和教導解釋基督教「捨己」的意義，並評論捨己會否與自我照顧產生衝突。",
+        f: [
+          "經文：腓立比書 2:5–8；約翰福音 15:13；馬可福音 8:34",
+          "意義：以 agape 回應上帝的愛",
+          "與「愛人如己」的關係：前提是承認自己也有價值",
+          "對照：康德對自己的義務；亞里士多德的中庸（捨己不等於自毀）",
+          "結論"
+        ]
+      },
+      {
+        p: "卷二",
+        type: "基督教",
+        q: "試比較處境倫理與以十誡為本的律法進路，並評論哪一種較能指導基督徒面對道德兩難。",
+        f: [
+          "處境倫理：弗萊徹，以 agape 為唯一絕對原則",
+          "律法進路：十誡等規則具有客觀約束力",
+          "比較：彈性 vs 穩定；主觀 vs 客觀",
+          "例子：說謊救人",
+          "結論與理由"
+        ]
+      }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      { q: "「善先於對」的理論是：", o: ["康德義務論", "效益主義", "德性倫理學"], a: 1, e: "效益主義以後果的好壞決定行為的對錯。" },
+      { q: "「逐次計算每個行為的後果」是：", o: ["行為效益主義", "規則效益主義", "倫理利己主義"], a: 0, e: "規則效益主義看規則被普遍遵守時的後果。" },
+      { q: "邊沁的快樂計算不包括哪一項？", o: ["強度", "持久性", "高下品質"], a: 2, e: "快樂有高下之分是彌爾的主張。" },
+      { q: "商人誠實只因為對生意有利，按康德的看法這是：", o: ["出於義務", "合乎義務", "違反義務"], a: 1, e: "行為合乎義務，但動機不是義務，所以沒有道德價值。" },
+      { q: "康德認為人應：", o: ["永遠不可當作手段", "不可只當作手段，而應同時當作目的", "以最大幸福為目的"], a: 1, e: "留意「只」字。" },
+      { q: "「不可作假承諾」屬於：", o: ["完全義務", "不完全義務", "假言令式"], a: 0, e: "完全義務沒有例外。" },
+      { q: "勇敢介乎懦弱與：", o: ["謹慎", "魯莽", "冷漠"], a: 1, e: "中庸之道：介乎不足與過度之間。" },
+      { q: "Phronesis 的意思是：", o: ["幸福", "實踐智慧", "德性"], a: 1, e: "即在具體情境中作恰當判斷的能力。" },
+      { q: "游敘弗倫困境主要用來挑戰：", o: ["效益主義", "神命論", "德性倫理學"], a: 1, e: "它質疑道德是否只是因為上帝命令才成立。" },
+      { q: "「人按上帝的形像被造」出自：", o: ["創世記 1:27", "出埃及記 20:13", "彌迦書 6:8"], a: 0, e: "這是基督教人性尊嚴觀的根據。" },
+      { q: "好撒瑪利亞人的比喻記載在：", o: ["馬太福音 5 章", "路加福音 10 章", "約翰福音 15 章"], a: 1, e: "路加福音 10:25–37。" },
+      { q: "弗萊徹的處境倫理以甚麼為唯一絕對原則？", o: ["十誡", "聖愛（agape）", "最大幸福"], a: 1, e: "其他規則都只是經驗之談，可以因愛而改變。" },
+      { q: "「聽命勝於獻祭」出自：", o: ["撒母耳記上 15:22", "詩篇 23:1", "箴言 3:5"], a: 0, e: "強調內心順服重於外在儀式。" },
+      { q: "十誡的前四條主要關乎：", o: ["人與人", "人與上帝", "人與自然"], a: 1, e: "後六條關乎人與人的關係。" },
+      { q: "為止痛用藥而可能縮短生命，可用哪個原則支持？", o: ["雙重效果原則", "普遍法則", "最大幸福原則"], a: 0, e: "行為意圖止痛，縮短生命只是被預見的副作用。" },
+      { q: "本科是否設校本評核？", o: ["有，佔 15%", "有，佔 20%", "沒有，100% 公開試"], a: 2, e: "教育局課程簡介寫明本科不設校本評核。" }
+    ];
+
+    const GLOSSARY = [
+      ["規範倫理學", "Normative Ethics"], ["道德原則", "Moral principle"], ["道德規則", "Moral rule"], ["道德判斷", "Moral judgement"],
+      ["效益主義", "Utilitarianism"], ["後果主義", "Consequentialism"], ["最大幸福原則", "Greatest Happiness Principle"], ["快樂計算", "Hedonic Calculus"],
+      ["行為效益主義", "Act Utilitarianism"], ["規則效益主義", "Rule Utilitarianism"], ["不偏私", "Impartiality"],
+      ["義務論", "Deontology"], ["善意志", "Good Will"], ["格律", "Maxim"], ["定言令式", "Categorical Imperative"], ["假言令式", "Hypothetical Imperative"],
+      ["普遍化", "Universalizability"], ["完全義務", "Perfect duty"], ["不完全義務", "Imperfect duty"], ["自律", "Autonomy"], ["他律", "Heteronomy"],
+      ["德性倫理學", "Virtue Ethics"], ["德性", "Virtue"], ["中庸之道", "Golden Mean"], ["實踐智慧", "Practical Wisdom (Phronesis)"], ["幸福（美好人生）", "Eudaimonia"],
+      ["神命論", "Divine Command Theory"], ["游敘弗倫困境", "Euthyphro Dilemma"], ["自然律", "Natural Law"], ["處境倫理", "Situation Ethics"], ["雙重效果原則", "Doctrine of Double Effect"],
+      ["道德兩難", "Moral dilemma"], ["價值衝突", "Conflict of values"], ["人權", "Human rights"], ["滑坡論證", "Slippery slope argument"],
+      ["安樂死", "Euthanasia"], ["紓緩治療", "Palliative care"], ["道德地位", "Moral status"], ["生命神聖", "Sanctity of life"], ["管家職分", "Stewardship"],
+      ["三位一體", "Trinity"], ["道成肉身", "Incarnation"], ["上帝的形像", "Imago Dei"], ["原罪", "Original sin"], ["恩典", "Grace"], ["救贖", "Redemption"],
+      ["立約", "Covenant"], ["天國", "Kingdom of God"], ["登山寶訓", "Sermon on the Mount"], ["八福", "Beatitudes"], ["金律", "Golden Rule"],
+      ["大誡命", "Great Commandment"], ["十誡", "Ten Commandments"], ["聖愛", "Agape"], ["比喻", "Parable"], ["復活", "Resurrection"],
+      ["聖靈的果子", "Fruit of the Spirit"], ["良心", "Conscience"], ["虛己", "Kenosis"], ["教會", "Church"]
+    ];
+
+    const CHECKLIST_ITEMS = [
+      "能說出道德原則與道德規則的分別，並舉例",
+      "能解釋行為效益主義與規則效益主義的分別",
+      "能說明定言令式兩條公式，並應用到情境",
+      "能分辨出於義務與合乎義務",
+      "能解釋中庸之道並舉兩個例子",
+      "能解釋神命論及游敘弗倫困境",
+      "能比較各理論的優點和批評",
+      "每個乙部議題都有「理論 + 基督教觀點」筆記",
+      "能背誦並解釋經文庫全部經文",
+      "能分析最少 5 個耶穌比喻或事件",
+      "完成最少 5 篇限時論述",
+      "完成最少 3 份整份試卷限時練習"
+    ];
+
+    /* =========================================================
+       3. 工具函式與介面渲染
+       ========================================================= */
+    const $ = (selector) => document.querySelector(selector);
+    const $$ = (selector) => document.querySelectorAll(selector);
+
+    function initSiteInfo() {
+      $("#siteTitle").textContent = SITE_CONFIG.title;
+      $("#siteSubtitle").textContent = SITE_CONFIG.subtitle;
+      $("#featuredVerse").textContent = SITE_CONFIG.verse;
+      $("#footTitle").textContent = `© ${new Date().getFullYear()} ${SITE_CONFIG.title}`;
+    }
+
+    function initCountdown() {
+      const target = new Date(`${SITE_CONFIG.examDate}T08:30:00`);
+      const diffDays = Math.ceil((target - new Date()) / 86400000);
+      $("#countdown").textContent = diffDays > 0 ? `${diffDays} 日` : "考試已完結";
+      $("#examDateText").textContent = `參考考試日期：${SITE_CONFIG.examDate}`;
+    }
+
+    function initNavigation() {
+      $$("#nav button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          $$("#nav button").forEach((b) => b.classList.remove("active"));
+          $$("main > section").forEach((sec) => sec.classList.remove("show"));
+          btn.classList.add("active");
+          $(`#${btn.dataset.t}`).classList.add("show");
+          window.scrollTo(0, 0);
+        });
+      });
+    }
+
+    function createSubTabs(navSelector, items, renderFn) {
+      const navEl = $(navSelector);
+      navEl.innerHTML = items
+        .map((item) => `<button data-id="${item.id}">${item.title}</button>`)
+        .join("");
+
+      const buttons = $$(`${navSelector} button`);
+      buttons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          buttons.forEach((b) => b.classList.toggle("on", b === btn));
+          renderFn(btn.dataset.id);
+        });
+      });
+
+      if (buttons.length > 0) {
+        buttons[0].click();
+      }
+    }
+
+    function initEthics() {
+      createSubTabs("#ethicsNav", ETHICS_UNITS, (id) => {
+        const u = ETHICS_UNITS.find((x) => x.id === id);
+        $("#ethicsBox").innerHTML = `
+          <div class="card">
+            <h3>${u.title}</h3>
+            <p><strong>核心：</strong>${u.core}</p>
+            <h4>📌 核心概念</h4>
+            <table>
+              <tr><th>概念</th><th>英文</th><th>說明</th></tr>
+              ${u.concepts.map((c) => `<tr><td>${c[0]}</td><td>${c[1]}</td><td>${c[2]}</td></tr>`).join("")}
+            </table>
+            <h4>🔍 應用示例</h4>
+            <p>${u.apply}</p>
+            <div class="grid">
+              <div>
+                <h4>👍 優點</h4>
+                <ul>${u.pros.map((x) => `<li>${x}</li>`).join("")}</ul>
+              </div>
+              <div>
+                <h4>👎 批評</h4>
+                <ul>${u.cons.map((x) => `<li>${x}</li>`).join("")}</ul>
+              </div>
+            </div>
+            <h4>⚠️ 易錯點</h4>
+            ${u.mistakes.map((x) => `<div class="err">❌ ${x}</div>`).join("")}
+            <h4>💡 考試提示</h4>
+            <div class="tip">${u.tip}</div>
+          </div>
+        `;
+      });
+    }
+
+    function initIssues() {
+      const issueItems = ISSUES.map((item, idx) => ({
+        ...item,
+        id: String(idx),
+        title: item.t
+      }));
+
+      createSubTabs("#issueNav", issueItems, (id) => {
+        const s = issueItems[Number(id)];
+        $("#issueBox").innerHTML = `
+          <div class="card">
+            <h3>${s.t}</h3>
+            <h4>❓ 核心爭議</h4>
+            <ul>${s.q.map((x) => `<li>${x}</li>`).join("")}</ul>
+            <table>
+              <tr><th>效益主義</th><td>${s.u}</td></tr>
+              <tr><th>康德義務論</th><td>${s.k}</td></tr>
+              <tr><th>德性倫理學</th><td>${s.v}</td></tr>
+              <tr><th>✝️ 基督教觀點</th><td>${s.c}</td></tr>
+            </table>
+            <h4>🇭🇰 香港背景</h4>
+            <div class="tip">${s.hk}</div>
+          </div>
+        `;
+      });
+    }
+
+    function initChristianity() {
+      createSubTabs("#christNav", CHRISTIANITY_UNITS, (id) => {
+        const u = CHRISTIANITY_UNITS.find((x) => x.id === id);
+        $("#christBox").innerHTML = `
+          <div class="card">
+            <h3>${u.title}</h3>
+            <table>
+              <tr><th>項目</th><th>英文／主題</th><th>說明</th></tr>
+              ${u.rows.map((r) => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}
+            </table>
+            <h4>💡 考試提示</h4>
+            <div class="tip">${u.tip}</div>
+          </div>
+        `;
+      });
+    }
+
+    function initPractice() {
+      const types = ["全部", "短答", "論述", "基督教"];
+      const filterEl = $("#pFilter");
+      filterEl.innerHTML = types.map((t) => `<button>${t}</button>`).join("");
+
+      function renderPractice(selectedType) {
+        $$("#pFilter button").forEach((b) => {
+          b.classList.toggle("on", b.textContent === selectedType);
+        });
+
+        const filtered = PRACTICE_QUESTIONS
+          .map((item, idx) => ({ ...item, n: idx + 1 }))
+          .filter((item) => selectedType === "全部" || item.type === selectedType);
+
+        $("#pBox").innerHTML = filtered
+          .map((item) => `
+            <div class="card">
+              <span class="tag">${item.p}</span>
+              <span class="tag">${item.type}</span>
+              <p><strong>第 ${item.n} 題：</strong>${item.q}</p>
+              <details>
+                <summary>答題框架</summary>
+                <ol>${item.f.map((point) => `<li>${point}</li>`).join("")}</ol>
+              </details>
+            </div>
+          `)
+          .join("");
+      }
+
+      $$("#pFilter button").forEach((btn) => {
+        btn.addEventListener("click", () => renderPractice(btn.textContent));
+      });
+
+      renderPractice("全部");
+    }
+
+    function renderQuiz() {
+      let score = 0;
+      let done = 0;
+      $("#score").textContent = "得分：0 / 0";
+      const quizBox = $("#quizBox");
+      quizBox.innerHTML = "";
+
+      QUIZ_QUESTIONS.forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `<p><strong>${idx + 1}. ${item.q}</strong></p>`;
+
+        item.o.forEach((optText, optIdx) => {
+          const optEl = document.createElement("span");
+          optEl.className = "quiz-opt";
+          optEl.textContent = optText;
+
+          optEl.addEventListener("click", () => {
+            if (card.dataset.done) return;
+            card.dataset.done = "1";
+            done += 1;
+
+            if (optIdx === item.a) {
+              optEl.classList.add("correct");
+              score += 1;
+            } else {
+              optEl.classList.add("wrong");
+              card.querySelectorAll(".quiz-opt")[item.a].classList.add("correct");
+            }
+
+            card.querySelector(".explain").style.display = "block";
+            $("#score").textContent = `得分：${score} / ${done}（共 ${QUIZ_QUESTIONS.length} 題）`;
+          });
+
+          card.appendChild(optEl);
+        });
+
+        const explainEl = document.createElement("div");
+        explainEl.className = "explain";
+        explainEl.textContent = `💡 ${item.e}`;
+        card.appendChild(explainEl);
+
+        quizBox.appendChild(card);
+      });
+    }
+
+    function initGlossary() {
+      function renderGlossary(keyword = "") {
+        const q = keyword.trim().toLowerCase();
+        const rows = GLOSSARY
+          .filter((g) => !q || g[0].includes(q) || g[1].toLowerCase().includes(q))
+          .map((g) => `<tr><td>${g[0]}</td><td>${g[1]}</td></tr>`)
+          .join("");
+
+        $("#gTable").innerHTML = `<tr><th>中文</th><th>English</th></tr>${rows}`;
+      }
+
+      $("#gSearch").addEventListener("input", (e) => renderGlossary(e.target.value));
+      renderGlossary();
+    }
+
+    function initChecklist() {
+      const storagePrefix = "dse-ers-ck-";
+
+      function updateProgress() {
+        const completed = CHECKLIST_ITEMS.filter(
+          (_, i) => localStorage.getItem(storagePrefix + i) === "1"
+        ).length;
+        const percent = Math.round((completed / CHECKLIST_ITEMS.length) * 100);
+
+        ["#planBar", "#homeBar"].forEach((sel) => {
+          $(sel).style.width = `${percent}%`;
+        });
+
+        const text = `已完成 ${completed} / ${CHECKLIST_ITEMS.length}（${percent}%）`;
+        $("#planProg").textContent = text;
+        $("#homeProg").textContent = text;
+      }
+
+      $("#checklist").innerHTML = CHECKLIST_ITEMS
+        .map((label, i) => `
+          <label class="check-item">
+            <input type="checkbox" data-i="${i}">${label}
+          </label>
+        `)
+        .join("");
+
+      $$("#checklist input").forEach((checkbox) => {
+        const key = storagePrefix + checkbox.dataset.i;
+        checkbox.checked = localStorage.getItem(key) === "1";
+        checkbox.addEventListener("change", () => {
+          localStorage.setItem(key, checkbox.checked ? "1" : "0");
+          updateProgress();
+        });
+      });
+
+      updateProgress();
+    }
+
+    function initPastPapers() {
+      const storagePrefix = "dse-ers-paper-";
+      const table = $("#paperTable");
+      const currentYear = new Date().getFullYear();
+
+      for (let year = currentYear; year >= 2012; year--) {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${year}</td>
+          <td><input type="checkbox" data-k="p1-${year}"></td>
+          <td><input type="checkbox" data-k="p2-${year}"></td>
+        `;
+        table.appendChild(tr);
+      }
+
+      $$("#paperTable input").forEach((checkbox) => {
+        const key = storagePrefix + checkbox.dataset.k;
+        checkbox.checked = localStorage.getItem(key) === "1";
+        checkbox.addEventListener("change", () => {
+          localStorage.setItem(key, checkbox.checked ? "1" : "0");
+        });
+      });
+    }
+
+    /* =========================================================
+       4. 初始化入口
+       ========================================================= */
+    document.addEventListener("DOMContentLoaded", () => {
+      initSiteInfo();
+      initCountdown();
+      initNavigation();
+      initEthics();
+      initIssues();
+      initChristianity();
+      initPractice();
+      renderQuiz();
+      $("#resetQuizBtn").addEventListener("click", renderQuiz);
+      initGlossary();
+      initChecklist();
+      initPastPapers();
+    });
+  </script>
+</body>
+</html>
